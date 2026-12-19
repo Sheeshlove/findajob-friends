@@ -1,0 +1,10 @@
+# /etc/systemd/system/job-friends-backup.timer
+[Unit]
+Description=Daily backup of friends job bot SQLite
+
+[Timer]
+OnCalendar=*-*-* 04:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,307 @@
+# Каталог источников по сферам. Из него бот собирает план сбора: при регистрации ИИ выбирает человеку
+# сферы (spheres в его плане), и в ежедневный сбор попадают каналы и страницы только этих сфер.
+#
+# Собрано 19.12.2026 широким поиском (подборки vc.ru «300+ каналов», takeoffer «150 каналов», im-konsalting,
+# soprovodai, lab-career, Клерк, Хантфлоу «каналы для науки», digitalbroccoli, sostav, partnerkin «58 сайтов»,
+# хэштег #каналы_с_вакансиями в канале «Эйч»). Подробности и что не взяли — docs/SOURCES.md.
+#
+# Отсюда (облачная среда разработки) t.me и большинство сайтов недоступны, поэтому каналы НЕ проверены
+# вживую. Проверка на сервере без ИИ: `python -m app channels` и `python -m app pages`. Канал без веб-превью
+# бот сам пропускает на 7 дней и показывает в /sources у Егора.
+#
+# Поля канала: name — @имя без @; broad: true — широкая лента, в ИИ уходят только посты со словами
+# из ключевых слов пользователей (экономит лимит GigaChat).
+# Страница: name, url, mode (static | js), spheres — для каких сфер; «all» — всем.
+
+spheres:
+  start:
+    title: "Стажировки и старт карьеры (без опыта, студенты)"
+    channels:
+      - {name: hcareers_jobs, broad: true}      # Эйч Вакансии — ~45 тыс., дайджесты по направлениям (проверен по TGStat)
+      - {name: careerwithh, broad: true}        # Эйч — ежедневные подборки вакансий и советы
+      - young_june                              # Young & Junior
+      - yuniorapp                               # стажировки и junior (Remocate Junior)
+      - young_intern
+      - juno_jobs
+      - stage_first
+      - your_career_lab
+      - jobforjunior
+      - grinternru
+      - offervacancy                            # Changellenge: вакансии и стажировки
+      - changellenge
+      - {name: myresume_ru, broad: true}
+      - {name: studentsuper, broad: true}       # SuperJob для студентов
+      - {name: jobbyrussia, broad: true}
+      - jobs_juniors_remote
+      - remotejun
+  marketing:
+    title: "Маркетинг, SMM, реклама, digital"
+    channels:
+      - marketing_jobs
+      - digital_jobster
+      - {name: rabota_go, broad: true}
+      - dnative_job
+      - vacancysmm
+      - normrabota
+      - reklamodromo
+      - jobindigital
+      - performance_jobs
+      - growth_hacking_jobs
+      - targetolog_jobs
+      - workasap
+      - huggabletalents
+      - digital_hr
+      - yojob
+  pr_media:
+    title: "PR, медиа, журналистика, тексты, редактура"
+    channels:
+      - theblueprintcareer                      # The Blueprint: карьера — медиа, мода, копирайт, SMM
+      - forallmedia
+      - jobforpr
+      - prwork
+      - dddwork
+      - textodromo
+      - work_editor
+      - Work4writers
+      - glvrd_job
+      - mediajobs_ru
+      - journ_remote
+      - perezvonyu
+      - communication_department
+      - redachredach                            # редактура и UX-writing
+  design:
+    title: "Дизайн (графика, UX/UI, моушн, 3D)"
+    channels:
+      - designhunters
+      - fordesigner
+      - designer_ru
+      - junior_designers
+      - bbe_jobs
+      - uxwork
+      - motionhunter
+      - cgfreelance
+      - artisthh
+      - designwork_vacansii
+  fashion_creative:
+    title: "Мода, искусство, креативные индустрии, книги"
+    channels:
+      - jobpower                                # креатив и fashion
+      - theblueprintcareer
+      - fashionfaculty
+      - workinart
+      - beinopen
+      - vdhl_good                               # медиа, дизайн, архитектура (Москва, СПб)
+      - delaemknigi
+      - vacinartmsk
+  events:
+    title: "Ивенты, продюсирование, кино и видео"
+    channels:
+      - mskeventjob
+      - rueventjob
+      - prodjob
+      - forproducer
+      - tochnop
+  product_project:
+    title: "Продукт и проекты (PM, PO, проджект)"
+    channels:
+      - forproducts
+      - hireproproduct
+      - product_jobs
+      - productjobgo
+      - pmclub
+      - agile_jobs
+      - cx_jobs
+      - jobfortm
+  analytics:
+    title: "Аналитика и данные (BI, продуктовая, data science)"
+    channels:
+      - foranalysts
+      - analyst_job
+      - analyst_job_aggregator
+      - data_analyst_jobs
+      - job4analyst_junior
+      - datasciencejobs
+      - opento_data
+      - sql_jobs
+      - tzprofi_job
+      - not_boring_ds_jobs
+  it_dev:
+    title: "Разработка, DevOps, ИБ"
+    channels:
+      - {name: myjobit, broad: true}
+      - opento_dev
+      - forfrontend
+      - job_python
+      - javascript_jobs_feed
+      - devops_jobs_feed
+      - rabota_golang
+      - job_javadevs
+      - it_hunters
+      - infosec_work
+      - rabota_v_ii                             # AI/ML
+      - {name: geekjobs, broad: true}
+  qa:
+    title: "Тестирование (QA)"
+    channels: [forallqa, qa_jobs, qa_rab, testerrjob]
+  gamedev:
+    title: "Геймдев (все роли)"
+    channels:
+      - devjobs
+      - gamedevjob
+      - gdjobs
+      - young_gamedev
+      - DevZoneJunior
+      - ingamejob_producing
+      - ingamejob_marketing
+      - ingamejob_support
+  sales_bizdev:
+    title: "Продажи, развитие бизнеса, партнёрства, аккаунтинг"
+    channels:
+      - forallsales                             # у Егора — самый точный под B2B и BizDev
+      - rfoundersjobs
+      - {name: rabota_go, broad: true}
+      - {name: theyseeku, broad: true}
+  finance_consulting:
+    title: "Финансы, банки, инвестиции, консалтинг"
+    channels:
+      - finexecutive
+      - top_fins
+      - tpeople                                 # аудит и консалтинг
+      - working_in_finance
+      - careerinconsulting                      # Big4 и консалтинг
+      - costa_case_club
+      - {name: bankman_20, broad: true}
+      - fincareer                               # карьерный центр Финансового университета
+  accounting:
+    title: "Бухгалтерия, налоги, экономисты"
+    channels: [buhjob]
+  hr:
+    title: "HR, рекрутинг, T&D"
+    channels:
+      - jobtophr
+      - forhr
+      - hrhubvacancy
+      - it_match_hr
+      - work_hr
+      - HRorHR
+  legal:
+    title: "Юристы"
+    channels:
+      - legal_jobs
+      - legaljobsradar
+      - aestheticsoflawjob                      # стажировки, госслужба, корпоративные юристы
+      - legal_jobs_junior
+      - legaltalents
+      - ipitlegal
+  education:
+    title: "Образование, EdTech, преподавание"
+    channels:
+      - edujobs
+      - edmarketclubjob
+      - dl_marketplace
+      - onlineShkoly
+      - internationaleducationjobs
+  science_engineering:
+    title: "Наука, инженерия, производство, нефтегаз"
+    channels:
+      - stemjobs
+      - jobskolkovo
+      - zavodistoyat
+      - neftegazhh
+      - sci_career
+      - vakansii_researchers
+      - career_chem_msu
+  bio_pharma_med:
+    title: "Биотех, фарма, медицина"
+    channels:
+      - blastim
+      - JobinPharma
+      - pharmed_recruitment
+      - job_in_pharma
+      - job_in_zdrav
+  architecture:
+    title: "Архитектура и урбанистика"
+    channels: [wasa_job, vdhl_good]
+  fmcg_retail:
+    title: "FMCG, ритейл, e-commerce"
+    channels: [FMCGvacancy, fmcg_job]
+  ngo_impact:
+    title: "НКО, устойчивое развитие, социальные проекты"
+    channels: [nonprofitjobs, sustanabilityjobportal, check_opportunities]
+  startups:
+    title: "Стартапы и венчур"
+    channels:
+      - rfoundersjobs
+      - workatstartup
+      - zarubezhom_jobs                         # стартапы с русскоязычными командами (Connectable Jobs)
+      - cofounder_work
+  remote:
+    title: "Удалёнка и фриланс (любая сфера)"
+    channels:
+      - {name: theyseeku, broad: true}          # Finder.work
+      - {name: distantsiya, broad: true}
+      - {name: workvc, broad: true}
+      - {name: Well_paid_Job, broad: true}
+  relocation:
+    title: "Работа за рубежом и релокация"
+    channels: [young_relocate, evacuatejobs, xCareers, opento_dev]
+  sports:
+    title: "Спорт и киберспорт"
+    channels: [sport_rabota]
+
+# Карьерные центры вузов — по сфере uni_<код>: ИИ добавляет её, если человек учится или учился там.
+universities:
+  hse: {title: "НИУ ВШЭ", channels: [hsecareer]}
+  spbu: {title: "СПбГУ", channels: [spbucareer]}
+  itmo: {title: "ИТМО", channels: [careercentreitmo]}
+  spbstu: {title: "СПбПУ (Политех)", channels: [career_in_spbstu]}
+  mipt: {title: "МФТИ", channels: [miptjob]}
+  bmstu: {title: "МГТУ им. Баумана", channels: [career_bmstu]}
+  mephi: {title: "МИФИ", channels: [mephicareer]}
+  rudn: {title: "РУДН", channels: [jobrudn]}
+  misis: {title: "МИСиС", channels: [careernitumisis]}
+  mai: {title: "МАИ", channels: [ocopit]}
+  gubkin: {title: "Губкинский университет", channels: [gubkin_career]}
+  fa: {title: "Финансовый университет", channels: [fincareer]}
+  nsu: {title: "НГУ", channels: [career_nsu]}
+  kfu_kai: {title: "КНИТУ-КАИ", channels: [CareerCenterKAI]}
+  tpu: {title: "Томский политех", channels: [scwtpu]}
+
+# Доски вакансий и карьерные платформы (страницы читает ИИ, как карьерные страницы у Егора).
+pages:
+  - name: "Эйч — все вакансии"
+    url: "https://h.careers/jobs"
+    spheres: [all]                              # проверено 19.12.2026: список вакансий есть прямо в HTML
+  - name: "Эйч — для старта"
+    url: "https://h.careers/jobs/collections/dlya-starta"
+    spheres: [start]
+  - name: "Эйч — удалённо из России"
+    url: "https://h.careers/jobs/collections/udalenno-iz-rossii"
+    spheres: [remote]
+  - name: "Careerspace — вакансии"
+    url: "https://careerspace.app/jobs"
+    spheres: [all]                              # проверено 19.12.2026: карточки вакансий есть в HTML
+  - name: "The Blueprint — карьера"
+    url: "https://theblueprint.ru/career"
+    spheres: [pr_media, fashion_creative, marketing, design]   # главная раздела; основной поток — канал @theblueprintcareer
+  - name: "«Я — профессионал» — вакансии и стажировки"
+    url: "https://yandex.ru/profi/career"
+    spheres: [start]                            # публичный каталог, 17 страниц; формально для участников олимпиады
+  - name: "FutureToday — стажировки"
+    url: "https://fut.ru/vacancies"
+    mode: js
+    spheres: [start]                            # не проверено: сайт отказал облачной среде
+  - name: "Хабр Карьера — свежие вакансии"
+    url: "https://career.habr.com/vacancies?type=all&sort=date"
+    spheres: [it_dev, qa, analytics, product_project, design]
+  - name: "getmatch"
+    url: "https://getmatch.ru/vacancies"
+    mode: js                                    # список грузится скриптом
+    spheres: [it_dev, analytics, product_project]
+  - name: "GeekJob"
+    url: "https://geekjob.ru/vacancies"
+    spheres: [it_dev, qa, analytics, design]
+  - name: "vc.ru — вакансии"
+    url: "https://vc.ru/job"
+    mode: js
+    spheres: [marketing, pr_media, product_project, sales_bizdev, startups]

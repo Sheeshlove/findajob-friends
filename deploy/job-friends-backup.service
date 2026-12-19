@@ -1,0 +1,8 @@
+# /etc/systemd/system/job-friends-backup.service
+[Unit]
+Description=Backup friends job bot SQLite
+
+[Service]
+Type=oneshot
+User=jobbot
+ExecStart=/home/jobbot/friends/deploy/backup.sh

@@ -1,0 +1,3 @@
+# /etc/sudoers.d/jobbot-friends — jobbot может только перезапускать и проверять свою службу, больше ничего.
+# Установка: sudo install -m 440 deploy/sudoers-jobbot-friends /etc/sudoers.d/jobbot-friends && sudo visudo -c
+jobbot ALL=(root) NOPASSWD: /usr/bin/systemctl restart job-friends, /usr/bin/systemctl is-active --quiet job-friends, /usr/bin/systemctl status job-friends

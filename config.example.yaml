@@ -1,0 +1,55 @@
+# Скопируй в config.yaml и поправь. Секреты — только в .env.
+# Настройки поиска каждого человека (роли, запросы hh, город, сферы) бот хранит в БД — их собирает ИИ
+# из анкеты. Здесь — общее для сервера.
+
+db_path: data/app.db
+users_dir: data/users              # profile.md каждого человека: data/users/<chat_id>/profile.md
+catalog_path: catalog/sources.yaml # каналы и сайты по сферам
+timezone: Europe/Moscow
+
+llm:
+  backend: gigachat
+  models:
+    cheap: GigaChat-2              # разбор постов и страниц, оценка вакансий
+    strong: GigaChat-3-Ultra       # сборка профиля и письма (как у Егора)
+    strong_fallback: GigaChat-2-Max
+  max_calls_per_run: 1500          # потолок массовых вызовов за ежедневный прогон на всех
+  gigachat:
+    ca_bundle_file: /home/jobbot/certs/russian_trusted_root_ca_pem.crt   # тот же файл, что у личного бота; путь проверь: grep ca_bundle ~/app/config.yaml
+
+schedule:
+  daily_hour: 9                    # поиск раз в день (решение Егора 19.12.2026)
+  daily_minute: 0
+
+access:
+  mode: approve                    # новый человек → тебе кнопка «Пустить»; open — без одобрения (не советую)
+  max_users: 30
+
+hh_site:
+  enabled: true
+  search_period_days: 1            # за сутки: поиск раз в день
+  max_pages_per_query: 2
+  delay_seconds: 10                # пауза между запросами к hh — как у Егора; не убирать
+
+superjob:
+  enabled: true                    # нужен SUPERJOB_API_KEY в .env, иначе молчит
+  period_days: 1
+
+trudvsem:
+  enabled: true
+
+telegram:
+  lookback_days: 3                 # при первом чтении канала
+
+scoring:
+  threshold: 70                    # карточка в бот
+  maybe_from: 55                   # «на грани» — по кнопке
+  max_llm_per_user: 60             # сколько вакансий в день ИИ оценивает одному человеку
+  max_cards_per_day: 10
+
+rules:
+  max_age_days: 21
+
+# Свои каналы и страницы для всех поверх каталога (необязательно):
+# career_pages:
+#   - {name: "Компания — карьера", url: "https://example.ru/careers"}
