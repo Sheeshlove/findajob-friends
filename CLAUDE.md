@@ -36,7 +36,7 @@ LLM — GigaChat через SDK `gigachat` (`app/llm/`), сертификат М
 
 ```
 app/
-  __main__.py        # CLI: serve | collect | match | channels | pages | check | migrate | users
+  __main__.py        # CLI: serve | collect | match | channels | pages | check | migrate | cleanup | users
   config.py          # config.yaml + .env
   catalog.py         # каталог источников по сферам и общий план сбора из планов людей
   db.py, store.py    # SQLite: общий пул вакансий + users, answers, matches, letters
@@ -61,5 +61,6 @@ python -m app collect --plan     # показать общий план сбор
 python -m app collect [--source tg_public]
 python -m app match [--user ID]  # подбор из уже собранного пула
 python -m app users
+python -m app cleanup [--dry-run]  # освободить место на сервере (сам бот делает это в 04:00)
 pytest
 ```

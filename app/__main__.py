@@ -1,4 +1,4 @@
-"""CLI: serve | collect | match | channels | pages | check | migrate | users."""
+"""CLI: serve | collect | match | channels | pages | check | migrate | cleanup | users."""
 
 from __future__ import annotations
 
@@ -23,9 +23,12 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("pages", help="проверить страницы каталога без ИИ")
     sub.add_parser("check", help="проверить доступы: токен бота, GigaChat, конфиг, каталог")
     sub.add_parser("migrate", help="применить миграции БД")
+    cl = sub.add_parser("cleanup", help="освободить место: старое сырьё в БД, кэш ИИ, временные файлы браузера")
+    cl.add_argument("--dry-run", action="store_true", help="только показать, что занимает место и что удалится")
     sub.add_parser("users", help="список пользователей")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)  # иначе строка в журнале на каждый запрос
 
     try:
         cfg = load_config()
@@ -38,6 +41,13 @@ def main(argv: list[str] | None = None) -> int:
         from app.db import connect, schema_version
         conn = connect(cfg.path(cfg.db_path))
         print(f"Схема БД: версия {schema_version(conn)}")
+        return 0
+    if args.cmd == "cleanup":
+        from app.cleanup import disk_report, run_cleanup
+        from app.db import connect
+        conn = connect(cfg.path(cfg.db_path))
+        print(disk_report(cfg) + "\n")
+        print(run_cleanup(conn, cfg, dry_run=args.dry_run).text())
         return 0
     if args.cmd == "check":
         from app.check import run_check

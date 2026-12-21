@@ -151,6 +151,7 @@ def connect(path: str | Path) -> sqlite3.Connection:
     conn.execute("PRAGMA foreign_keys = ON")
     if str(p) != ":memory:":
         conn.execute("PRAGMA journal_mode = WAL")
+        conn.execute("PRAGMA journal_size_limit = 67108864")  # WAL после checkpoint не больше 64 МБ
     migrate(conn)
     return conn
 
