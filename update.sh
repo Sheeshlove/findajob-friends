@@ -6,13 +6,15 @@ cd "$(dirname "$0")"
 PREV="$(git rev-parse HEAD)"
 
 restart() {
-  .venv/bin/pip install -q -r requirements.txt
+  .venv/bin/pip install -q --no-cache-dir -r requirements.txt
   # Chromium для карьерных страниц, которые без JavaScript пустые (не для hh). Скачивается один раз в
   # ~/.cache/ms-playwright; не вышло — бот работает без него, такие страницы просто остаются пустыми.
   .venv/bin/python -m playwright install --only-shell chromium >/dev/null 2>&1 \
     || .venv/bin/python -m playwright install chromium >/dev/null 2>&1 \
     || echo "⚠ Chromium не скачался — JS-страницы пока без браузера" >&2
   .venv/bin/python -m app migrate
+  # Кэш pip копится с каждым обновлением; базу и временные папки чистит сам бот раз в сутки (app/cleanup.py)
+  .venv/bin/pip cache purge >/dev/null 2>&1 || true
   sudo -n /usr/bin/systemctl restart job-friends
   sleep 5
   sudo -n /usr/bin/systemctl is-active --quiet job-friends

@@ -58,6 +58,29 @@ class Runner:
                 await self.svc.send(self.svc.owner, escape(text))
 
 
+    async def cleanup(self) -> None:
+        """Автоочистка места раз в сутки (app/cleanup.py). Под замком прогона: VACUUM не идёт во время записи."""
+        from app.cleanup import human, run_cleanup
+
+        if self._lock.locked():
+            log.info("Очистка отложена: идёт прогон")
+            return
+        ctx = self.svc.ctx
+        async with self._lock:
+            try:
+                rep = await asyncio.to_thread(run_cleanup, ctx.conn, ctx.cfg)
+            except Exception as exc:
+                log.exception("Очистка упала")
+                if self.svc.owner:
+                    await self.svc.send(self.svc.owner, f"⚠ Автоочистка диска упала: {escape(str(exc)[:300])}")
+                return
+        if self.svc.owner and rep.disk_free < ctx.cfg.cleanup.warn_free_gb * 1024 ** 3:
+            await self.svc.send(self.svc.owner,
+                                f"⚠ На сервере мало места: свободно {human(rep.disk_free)} из {human(rep.disk_total)}. "
+                                f"Очистка освободила {human(rep.freed)}. Что занимает место: "
+                                "<code>python -m app cleanup --dry-run</code>")
+
+
 async def serve(ctx: Ctx) -> None:
     if not ctx.secrets.telegram_bot_token:
         raise SystemExit("В .env нет TELEGRAM_BOT_TOKEN")
@@ -71,6 +94,10 @@ async def serve(ctx: Ctx) -> None:
     s = ctx.cfg.schedule
     sched.add_job(runner.start, CronTrigger(hour=s.daily_hour, minute=s.daily_minute,
                                             timezone=ZoneInfo(ctx.cfg.timezone)), id="daily")
+    if ctx.cfg.cleanup.enabled:
+        sched.add_job(runner.cleanup, CronTrigger(hour=ctx.cfg.cleanup.hour, minute=0,
+                                                  timezone=ZoneInfo(ctx.cfg.timezone)), id="cleanup",
+                      max_instances=1, coalesce=True, misfire_grace_time=3600)
     sched.start()
     await bot.set_my_commands(BOT_COMMANDS)
     if ctx.secrets.owner_chat_id:

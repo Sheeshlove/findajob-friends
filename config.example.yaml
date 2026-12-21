@@ -53,3 +53,12 @@ rules:
 # Свои каналы и страницы для всех поверх каталога (необязательно):
 # career_pages:
 #   - {name: "Компания — карьера", url: "https://example.ru/careers"}
+
+# Автоочистка места (app/cleanup.py, docs/DEPLOY.md «Место на диске»); 0 — не чистить пункт
+# cleanup:
+#   enabled: true
+#   hour: 4
+#   raw_keep_days: 14
+#   llm_cache_days: 30
+#   runs_keep_days: 90
+#   warn_free_gb: 3

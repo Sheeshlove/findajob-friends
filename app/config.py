@@ -152,8 +152,19 @@ class BotConfig(_Strict):
     quiet_hours: list[int] = [23, 8]
 
 
+class CleanupConfig(_Strict):
+    """Автоочистка места (app/cleanup.py). 0 — не чистить этот пункт."""
+    enabled: bool = True
+    hour: int = 4                       # раз в сутки, по timezone; до ежедневной копии базы в 04:30
+    raw_keep_days: int = 14             # сырьё (страницы, посты, письма) после разбора
+    llm_cache_days: int = 30            # кэш ответов ИИ
+    runs_keep_days: int = 90            # журнал прогонов
+    warn_free_gb: float = 3.0           # меньше свободного места — сообщение владельцу
+
+
 class AppConfig(_Strict):
     db_path: str = "data/app.db"
+    cleanup: CleanupConfig = CleanupConfig()
     users_dir: str = "data/users"       # data/users/<chat_id>/profile.md — в .gitignore
     catalog_path: str = "catalog/sources.yaml"
     timezone: str = "Europe/Moscow"
